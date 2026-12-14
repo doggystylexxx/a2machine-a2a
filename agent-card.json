@@ -1,0 +1,88 @@
+{
+  "name": "A2 Machine — WSM Public Stock Agent",
+  "description": "Read-only A2A agent searching live public used industrial machinery listings published on WeSellMachines.com, with authenticated partner lead handoff. Returns verified snapshot matches only; never fabricates listings.",
+  "version": "0.2.0",
+  "documentationUrl": "https://a2machine.com/agents",
+  "provider": {
+    "organization": "A2 Machine",
+    "url": "https://a2machine.com"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://agent.a2machine.com",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": true
+  },
+  "securitySchemes": {
+    "partnerApiKey": {
+      "apiKeySecurityScheme": {
+        "name": "X-API-Key",
+        "location": "header",
+        "description": "Verified B2B partner API key required for GetExtendedAgentCard and register_machine_inquiry."
+      }
+    }
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "search_wsm_stock",
+      "name": "Search WSM Public Stock",
+      "description": "Filter live public machinery offers from WeSellMachines.com by brand, model, year_min, category, and country. Returns up to 10 matching listings with public_url and snapshot freshness, or an empty list when no match exists.",
+      "tags": [
+        "used-machinery",
+        "industrial-equipment",
+        "stock-search",
+        "wesellmachines",
+        "read-only"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "examples": [
+        "{\"brand\": \"Bomar\", \"country\": \"PL\"}",
+        "brand=Vitap model=SIGMA year_min=2018 country=PL"
+      ]
+    },
+    {
+      "id": "get_wsm_machine_details",
+      "name": "Get WSM Machine Details",
+      "description": "Retrieve public metadata and sanitized technical summary for a single live listing from WeSellMachines.com by machine_id (e.g. wsm-2327). Read-only snapshot lookup; no images or supplier contact data.",
+      "tags": [
+        "used-machinery",
+        "machine-details",
+        "wesellmachines",
+        "read-only"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "examples": [
+        "{\"skill\": \"get_wsm_machine_details\", \"machine_id\": \"wsm-2327\"}",
+        "machine_id=wsm-2327"
+      ]
+    }
+  ]
+}
