@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "name": "A2 Machine — Used Industrial Machinery Stock & RFQ",
+  "description": "Search 1,150+ verified used industrial machinery listings from WeSellMachines.com and submit structured buyer RFQs into human engineering review.",
+  "provider": {
+    "name": "A2 Machine (Spartacus Machinery Sp. z o.o.)",
+    "url": "https://a2machine.com",
+    "contact": "marcin@a2machine.com"
+  },
+  "auth": {
+    "type": "none",
+    "disabled": true
+  },
+  "interfaces": [
+    {
+      "type": "openapi",
+      "version": "3.1.0",
+      "url": "https://agent.a2machine.com/openapi.json"
+    },
+    {
+      "type": "mcp",
+      "transport": "streamable-http",
+      "url": "https://agent.a2machine.com/mcp"
+    },
+    {
+      "type": "a2a",
+      "version": "1.0",
+      "url": "https://agent.a2machine.com/.well-known/agent-card.json"
+    }
+  ]
+}

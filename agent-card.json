@@ -83,6 +83,49 @@
         "{\"skill\": \"get_wsm_machine_details\", \"machine_id\": \"wsm-2327\"}",
         "machine_id=wsm-2327"
       ]
+    },
+    {
+      "id": "list_sourcing_now",
+      "name": "List Active Sourcing-Now Demand",
+      "description": "Read-only public beacon of machinery brands, models, minimum years, and categories that A2 Machine buyers are actively sourcing right now (e.g. Biesse >= 2017).",
+      "tags": [
+        "sourcing-now",
+        "buyer-demand",
+        "used-machinery",
+        "read-only"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "examples": [
+        "{\"skill\": \"list_sourcing_now\"}",
+        "sourcing-now"
+      ]
+    },
+    {
+      "id": "submit_sourcing_offer",
+      "name": "Submit Sourcing Offer",
+      "description": "Open public intake for dealers, brokers, or factories to submit a machine matching an active sourcing-now request (wanted_id, brand, model, year, url). All offers enter human engineering review (PENDING_HUMAN_REVIEW); zero automated emails.",
+      "tags": [
+        "sourcing-now",
+        "machine-offer",
+        "human-in-the-loop"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "examples": [
+        "{\"skill\": \"submit_sourcing_offer\", \"wanted_id\": \"WANT-2026-BIESSE-01\", \"brand\": \"Biesse\", \"model\": \"Rover A 1632\", \"year\": 2019, \"price\": \"48000 EUR\", \"location\": \"DE\", \"url\": \"https://dealer.example/biesse-rover-2019\"}"
+      ]
     }
   ]
 }
